@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets — never commit API keys
+.env
+*.key
+
+# Local model files / recordings (later versions)
+*.gguf
+*.wav
+screenshots/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db

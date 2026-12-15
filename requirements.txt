@@ -1,0 +1,4 @@
+pyautogui
+mss
+pillow
+google-genai
