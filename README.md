@@ -40,10 +40,23 @@ python agent.py
 
 Keep the terminal small and in a corner so the model can see the screen.
 
+### Local model (no API, runs on your GPU)
+
+Install [Ollama](https://ollama.com), then:
+
+```powershell
+ollama pull qwen3-vl:4b-instruct          # ~3.3 GB, fits a 6 GB GPU
+python agent.py --backend local
+python agent.py --backend local --model ahmadwaqar/mai-ui:2b   # GUI-specialised 2B, experimental
+```
+
+Works with any OpenAI-compatible server (Ollama, LM Studio, llama.cpp): change `LOCAL_URL` in `agent.py`.
+Each run is logged to `logs/runs.jsonl` (backend, goal, success, step times) for comparing models.
+
 ## Roadmap
 
 - [x] **v0:** typed goal -> screenshot -> Gemini -> click/type. Prove the loop works.
-- [ ] **v1:** switchable backend (`gemini` | `local`) + a small open-weight vision model via Ollama on an RTX 4050 (6 GB). Compare both on the same tasks.
+- [ ] **v1:** switchable backend (`gemini` | `local`) + a small open-weight vision model via Ollama on an RTX 4050 (6 GB). Compare both on the same tasks. *(backend switch done; comparison in progress)*
 - [ ] **v2:** voice input with faster-whisper on the GPU.
 - [ ] **v3:** speed: smaller screenshots, multi-action replies, maybe fine-tune the local model on my own click data.
 
@@ -52,5 +65,5 @@ Goal: a few tasks done reliably > a demo that tries everything.
 ## Known issues
 
 - Gemini free tier sometimes returns 503 (overloaded); the agent retries with backoff.
-- It can overshoot the goal (e.g. opens a result after searching). Prompt fix planned for v1.
+- It could overshoot the goal (opened a result after searching). The prompt now says to stop as soon as the goal is met; not yet re-tested.
 - ~4–8 s per step on Gemini Flash-Lite.
