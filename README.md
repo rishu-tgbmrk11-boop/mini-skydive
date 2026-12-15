@@ -50,6 +50,14 @@ python agent.py --backend local
 python agent.py --backend local --model ahmadwaqar/mai-ui:2b   # GUI-specialised 2B, experimental
 ```
 
+If `ollama pull` stalls at 0% (some campus/hostel networks kill its 16 parallel connections), use the single-connection, resumable fallback:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\pull_model.ps1 -Name qwen3-vl -Tag 4b-instruct
+```
+
+First local test on an RTX 4050 (6 GB): the model uses 3.6 GB VRAM, 100% on GPU, **~3.7 s per step** after a one-time load, and its taskbar clicks (Start button, Chrome icon) landed on target.
+
 Works with any OpenAI-compatible server (Ollama, LM Studio, llama.cpp): change `LOCAL_URL` in `agent.py`.
 Each run is logged to `logs/runs.jsonl` (backend, goal, success, step times) for comparing models.
 
