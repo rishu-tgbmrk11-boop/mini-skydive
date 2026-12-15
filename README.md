@@ -1,24 +1,56 @@
 # mini-skydive
 
-Voice-controlled computer agent, built step by step. v0 = typed command.
+A scrappy, free, voice-controlled computer agent: it looks at your screen, decides what to do, and moves the mouse and keyboard for you. Built step by step as a learning project.
+
+**Status: v0 works.** A typed goal like `open Chrome and search for IIT Patna` gets done end to end with Gemini as the model.
+
+## How it works
+
+```
+goal -> screenshot (mss) -> vision model picks ONE action as JSON -> pyautogui does it -> repeat
+```
+
+- The model returns click coordinates normalized to 0–1000, which get mapped to real screen pixels.
+- Actions: `click`, `type`, `key`, `wait`, `done`
+- Safety: every action waits for you to press Enter, a `MAX_STEPS` limit, and pyautogui's failsafe (slam the mouse into a screen corner to abort).
+
+Example run:
+
+```
+[1] {'action': 'click', 'x': 602, 'y': 974, 'why': 'Click on Chrome icon on the taskbar'}  (8.3s)
+...
+[3] {'action': 'type', 'text': 'IIT Patna\n', 'why': 'Search for IIT Patna in Google'}  (5.5s)
+...
+[6] {'action': 'done', 'why': '...'}
+```
 
 ## Setup (Windows PowerShell, not WSL)
 
+WSL can't see or click the Windows desktop, so use regular Windows Python.
+
 ```powershell
-mkdir mini-skydive; cd mini-skydive
+git clone https://github.com/Rishuchauhan-1/mini-skydive.git
+cd mini-skydive
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:GEMINI_API_KEY="paste-your-key-from-aistudio.google.com"
+setx GEMINI_API_KEY "your-key-from-aistudio.google.com"   # then open a new terminal
 python agent.py
 ```
 
-First test goal: `open Chrome and search for IIT Patna`
-
-Abort anytime: move the mouse hard into a screen corner.
+Keep the terminal small and in a corner so the model can see the screen.
 
 ## Roadmap
-- v0: typed goal -> screenshot -> Gemini -> click/type (this)
-- v1: add voice input with Whisper (faster-whisper, runs on the RTX 4050)
-- v2: speed — smaller screenshots, multi-action replies
-- v3: swap Gemini for a local open-weight model (UI-TARS / Qwen-VL, small + quantized)
+
+- [x] **v0:** typed goal -> screenshot -> Gemini -> click/type. Prove the loop works.
+- [ ] **v1:** switchable backend (`gemini` | `local`) + a small open-weight vision model via Ollama on an RTX 4050 (6 GB). Compare both on the same tasks.
+- [ ] **v2:** voice input with faster-whisper on the GPU.
+- [ ] **v3:** speed: smaller screenshots, multi-action replies, maybe fine-tune the local model on my own click data.
+
+Goal: a few tasks done reliably > a demo that tries everything.
+
+## Known issues
+
+- Gemini free tier sometimes returns 503 (overloaded); the agent retries with backoff.
+- It can overshoot the goal (e.g. opens a result after searching). Prompt fix planned for v1.
+- ~4–8 s per step on Gemini Flash-Lite.
