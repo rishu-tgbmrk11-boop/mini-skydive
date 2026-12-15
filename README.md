@@ -29,7 +29,7 @@ Example run:
 WSL can't see or click the Windows desktop, so use regular Windows Python.
 
 ```powershell
-git clone https://github.com/Rishuchauhan-1/mini-skydive.git
+git clone https://github.com/rishu-tgbmrk11-boop/mini-skydive.git
 cd mini-skydive
 python -m venv .venv
 .venv\Scripts\Activate.ps1
