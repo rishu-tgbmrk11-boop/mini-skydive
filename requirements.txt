@@ -1,4 +1,13 @@
 pyautogui
 mss
 pillow
+pyperclip
+uiautomation
 google-genai
+# voice (v2)
+faster-whisper
+sounddevice
+numpy
+# Whisper on an NVIDIA GPU (Windows): CUDA 12 runtime DLLs, loaded by voice.py
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
